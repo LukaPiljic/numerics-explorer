@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- Template of the landing page: scripts/build_landing.py fills in the double-brace
+     placeholders from chapters.json and numprog.chapters (see its docstring). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerics Explorer</title>
+<meta name="description" content="Interactive, tested from-scratch implementations of the core algorithms of numerical computing, running in your browser.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- apply a saved theme before first paint (app.js toggles it) -->
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-mark">∂</span>
+      <span class="brand-name">Numerics Explorer</span>
+    </a>
+    <nav aria-label="Main">
+      {{nav}}
+    </nav>
+  </div>
+  <div class="nx-progress"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span class="line nx-intro" style="--nx-i:0">See why numerical</span> <span class="line nx-intro" style="--nx-i:1">algorithms work,</span> <span class="line nx-intro" style="--nx-i:2">and <em>when they fail</em>.</span></h1>
+        <span class="eyebrow nx-intro" style="--nx-i:3"><span class="dot"></span>Runs in your browser · nothing to install</span>
+        <p class="lead nx-intro" style="--nx-i:4">
+          Interactive notebooks on the core algorithms of numerical computing,
+          from floating point to iterative solvers and hardware.
+        </p>
+        <div class="actions nx-intro" style="--nx-i:5">
+          <a class="btn primary" href="01_floating_point/">Start with chapter 1</a>
+          <a class="btn" href="#part1">Browse chapters</a>
+        </div>
+        <p class="hint nx-intro" style="--nx-i:6">The first start takes a few seconds while Python loads in your browser.</p>
+      </div>
+
+      <figure class="figure-card nx-intro" style="--nx-i:3" aria-labelledby="fig-title">
+        <div class="figure-head">
+          <div class="figure-title" id="fig-title">The Runge effect <span>· 11 nodes</span></div>
+          <div class="seg" role="group" aria-label="Node choice">
+            <button type="button" data-show="eq" aria-pressed="true">equidistant</button>
+            <button type="button" data-show="ch" aria-pressed="false">Chebyshev</button>
+          </div>
+        </div>
+        <svg class="plot" viewBox="0 0 480 270" role="img" aria-label="Interpolating 1/(1+25x²) with 11 nodes. Equidistant nodes oscillate near the ends, Chebyshev nodes do not.">
+          <defs><clipPath id="clip"><rect x="20" y="10" width="440" height="245"/></clipPath></defs>
+          <line class="axis" x1="30" y1="189.5" x2="450" y2="189.5"/>
+          <line class="axis" x1="240" y1="14" x2="240" y2="252"/>
+          <text class="lbl" x="456" y="194">x</text>
+          <text class="lbl" x="34" y="206">−1</text>
+          <text class="lbl" x="450" y="206" text-anchor="middle">1</text>
+          <g clip-path="url(#clip)">
+            <path class="truth" d="M30.0,184.8 L31.7,184.7 L33.5,184.7 L35.3,184.6 L37.0,184.5 L38.7,184.4 L40.5,184.3 L42.2,184.2 L44.0,184.2 L45.7,184.1 L47.5,184.0 L49.2,183.9 L51.0,183.8 L52.8,183.7 L54.5,183.6 L56.2,183.5 L58.0,183.4 L59.7,183.2 L61.5,183.1 L63.2,183.0 L65.0,182.9 L66.8,182.8 L68.5,182.6 L70.2,182.5 L72.0,182.4 L73.8,182.2 L75.5,182.1 L77.2,181.9 L79.0,181.8 L80.8,181.6 L82.5,181.4 L84.2,181.3 L86.0,181.1 L87.8,180.9 L89.5,180.7 L91.3,180.5 L93.0,180.3 L94.8,180.1 L96.5,179.9 L98.2,179.7 L100.0,179.5 L101.8,179.2 L103.5,179.0 L105.3,178.8 L107.0,178.5 L108.8,178.2 L110.5,178.0 L112.2,177.7 L114.0,177.4 L115.8,177.1 L117.5,176.7 L119.3,176.4 L121.0,176.1 L122.8,175.7 L124.5,175.3 L126.2,175.0 L128.0,174.5 L129.8,174.1 L131.5,173.7 L133.2,173.2 L135.0,172.8 L136.8,172.3 L138.5,171.8 L140.2,171.2 L142.0,170.7 L143.8,170.1 L145.5,169.5 L147.2,168.9 L149.0,168.2 L150.8,167.5 L152.5,166.8 L154.2,166.1 L156.0,165.3 L157.8,164.4 L159.5,163.6 L161.2,162.7 L163.0,161.7 L164.8,160.7 L166.5,159.7 L168.2,158.6 L170.0,157.4 L171.8,156.2 L173.5,155.0 L175.2,153.6 L177.0,152.2 L178.8,150.8 L180.5,149.2 L182.2,147.6 L184.0,145.9 L185.8,144.1 L187.5,142.2 L189.2,140.3 L191.0,138.2 L192.8,136.0 L194.5,133.8 L196.2,131.4 L198.0,128.9 L199.8,126.4 L201.5,123.7 L203.2,120.9 L205.0,118.0 L206.8,115.1 L208.5,112.0 L210.2,108.9 L212.0,105.7 L213.8,102.4 L215.5,99.2 L217.2,95.9 L219.0,92.6 L220.8,89.4 L222.5,86.3 L224.2,83.3 L226.0,80.5 L227.8,77.9 L229.5,75.5 L231.2,73.5 L233.0,71.7 L234.8,70.3 L236.5,69.3 L238.2,68.6 L240.0,68.4 L241.8,68.6 L243.5,69.3 L245.2,70.3 L247.0,71.7 L248.8,73.5 L250.5,75.5 L252.2,77.9 L254.0,80.5 L255.8,83.3 L257.5,86.3 L259.2,89.4 L261.0,92.6 L262.8,95.9 L264.5,99.2 L266.2,102.4 L268.0,105.7 L269.8,108.9 L271.5,112.0 L273.2,115.1 L275.0,118.0 L276.8,120.9 L278.5,123.7 L280.2,126.4 L282.0,128.9 L283.8,131.4 L285.5,133.8 L287.2,136.0 L289.0,138.2 L290.8,140.3 L292.5,142.2 L294.2,144.1 L296.0,145.9 L297.8,147.6 L299.5,149.2 L301.2,150.8 L303.0,152.2 L304.8,153.6 L306.5,155.0 L308.2,156.2 L310.0,157.4 L311.8,158.6 L313.5,159.7 L315.2,160.7 L317.0,161.7 L318.8,162.7 L320.5,163.6 L322.2,164.4 L324.0,165.3 L325.8,166.1 L327.5,166.8 L329.2,167.5 L331.0,168.2 L332.8,168.9 L334.5,169.5 L336.2,170.1 L338.0,170.7 L339.8,171.2 L341.5,171.8 L343.2,172.3 L345.0,172.8 L346.8,173.2 L348.5,173.7 L350.2,174.1 L352.0,174.5 L353.8,175.0 L355.5,175.3 L357.2,175.7 L359.0,176.1 L360.8,176.4 L362.5,176.7 L364.2,177.1 L366.0,177.4 L367.8,177.7 L369.5,178.0 L371.2,178.2 L373.0,178.5 L374.8,178.8 L376.5,179.0 L378.2,179.2 L380.0,179.5 L381.8,179.7 L383.5,179.9 L385.2,180.1 L387.0,180.3 L388.8,180.5 L390.5,180.7 L392.2,180.9 L394.0,181.1 L395.8,181.3 L397.5,181.4 L399.2,181.6 L401.0,181.8 L402.8,181.9 L404.5,182.1 L406.2,182.2 L408.0,182.4 L409.8,182.5 L411.5,182.6 L413.2,182.8 L415.0,182.9 L416.8,183.0 L418.5,183.1 L420.2,183.2 L422.0,183.4 L423.8,183.5 L425.5,183.6 L427.2,183.7 L429.0,183.8 L430.8,183.9 L432.5,184.0 L434.2,184.1 L436.0,184.2 L437.8,184.2 L439.5,184.3 L441.2,184.4 L443.0,184.5 L444.8,184.6 L446.5,184.7 L448.2,184.7 L450.0,184.8"/>
+            <g class="series" data-series="eq">
+              <path class="curve eq nx-draw-in" pathLength="1" d="M30.0,184.8 L31.7,113.8 L33.5,58.7 L35.3,17.2 L37.0,-4.2 L38.7,-4.2 L40.5,-4.2 L42.2,-4.2 L44.0,-4.2 L45.7,-4.2 L47.5,-4.2 L49.2,-4.2 L51.0,-1.6 L52.8,14.9 L54.5,32.2 L56.2,50.1 L58.0,67.9 L59.7,85.4 L61.5,102.4 L63.2,118.5 L65.0,133.7 L66.8,147.7 L68.5,160.5 L70.2,172.1 L72.0,182.4 L73.8,191.3 L75.5,199.0 L77.2,205.4 L79.0,210.5 L80.8,214.6 L82.5,217.5 L84.2,219.4 L86.0,220.4 L87.8,220.6 L89.5,220.0 L91.3,218.7 L93.0,216.9 L94.8,214.5 L96.5,211.8 L98.2,208.7 L100.0,205.4 L101.8,201.9 L103.5,198.3 L105.3,194.6 L107.0,191.0 L108.8,187.4 L110.5,183.9 L112.2,180.5 L114.0,177.4 L115.8,174.4 L117.5,171.7 L119.3,169.2 L121.0,167.0 L122.8,165.0 L124.5,163.4 L126.2,162.0 L128.0,160.8 L129.8,160.0 L131.5,159.3 L133.2,158.9 L135.0,158.8 L136.8,158.8 L138.5,159.0 L140.2,159.3 L142.0,159.8 L143.8,160.4 L145.5,161.0 L147.2,161.7 L149.0,162.5 L150.8,163.2 L152.5,164.0 L154.2,164.6 L156.0,165.3 L157.8,165.8 L159.5,166.2 L161.2,166.5 L163.0,166.6 L164.8,166.6 L166.5,166.4 L168.2,166.0 L170.0,165.4 L171.8,164.6 L173.5,163.6 L175.2,162.4 L177.0,161.0 L178.8,159.3 L180.5,157.5 L182.2,155.4 L184.0,153.1 L185.8,150.7 L187.5,148.0 L189.2,145.2 L191.0,142.2 L192.8,139.0 L194.5,135.8 L196.2,132.4 L198.0,128.9 L199.8,125.4 L201.5,121.8 L203.2,118.2 L205.0,114.5 L206.8,110.9 L208.5,107.3 L210.2,103.7 L212.0,100.2 L213.8,96.8 L215.5,93.5 L217.2,90.4 L219.0,87.4 L220.8,84.5 L222.5,81.9 L224.2,79.4 L226.0,77.2 L227.8,75.2 L229.5,73.4 L231.2,71.9 L233.0,70.7 L234.8,69.7 L236.5,69.0 L238.2,68.6 L240.0,68.4 L241.8,68.6 L243.5,69.0 L245.2,69.7 L247.0,70.7 L248.8,71.9 L250.5,73.4 L252.2,75.2 L254.0,77.2 L255.8,79.4 L257.5,81.9 L259.2,84.5 L261.0,87.4 L262.8,90.4 L264.5,93.5 L266.2,96.8 L268.0,100.2 L269.8,103.7 L271.5,107.3 L273.2,110.9 L275.0,114.5 L276.8,118.2 L278.5,121.8 L280.2,125.4 L282.0,128.9 L283.8,132.4 L285.5,135.8 L287.2,139.0 L289.0,142.2 L290.8,145.2 L292.5,148.0 L294.2,150.7 L296.0,153.1 L297.8,155.4 L299.5,157.5 L301.2,159.3 L303.0,161.0 L304.8,162.4 L306.5,163.6 L308.2,164.6 L310.0,165.4 L311.8,166.0 L313.5,166.4 L315.2,166.6 L317.0,166.6 L318.8,166.5 L320.5,166.2 L322.2,165.8 L324.0,165.3 L325.8,164.6 L327.5,164.0 L329.2,163.2 L331.0,162.5 L332.8,161.7 L334.5,161.0 L336.2,160.4 L338.0,159.8 L339.8,159.3 L341.5,159.0 L343.2,158.8 L345.0,158.8 L346.8,158.9 L348.5,159.3 L350.2,160.0 L352.0,160.8 L353.8,162.0 L355.5,163.4 L357.2,165.0 L359.0,167.0 L360.8,169.2 L362.5,171.7 L364.2,174.4 L366.0,177.4 L367.8,180.5 L369.5,183.9 L371.2,187.4 L373.0,191.0 L374.8,194.6 L376.5,198.3 L378.2,201.9 L380.0,205.4 L381.8,208.7 L383.5,211.8 L385.2,214.5 L387.0,216.9 L388.8,218.7 L390.5,220.0 L392.2,220.6 L394.0,220.4 L395.8,219.4 L397.5,217.5 L399.2,214.6 L401.0,210.5 L402.8,205.4 L404.5,199.0 L406.2,191.3 L408.0,182.4 L409.8,172.1 L411.5,160.5 L413.2,147.7 L415.0,133.7 L416.8,118.5 L418.5,102.4 L420.2,85.4 L422.0,67.9 L423.8,50.1 L425.5,32.2 L427.2,14.9 L429.0,-1.6 L430.8,-4.2 L432.5,-4.2 L434.2,-4.2 L436.0,-4.2 L437.8,-4.2 L439.5,-4.2 L441.2,-4.2 L443.0,-4.2 L444.8,17.2 L446.5,58.7 L448.2,113.8 L450.0,184.8"/>
+              <circle class="node nx-pop-in" style="--nx-i:9" cx="30.0" cy="184.8" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:7" cx="72.0" cy="182.4" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:5" cx="114.0" cy="177.4" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:3" cx="156.0" cy="165.3" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:1" cx="198.0" cy="128.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:0" cx="240.0" cy="68.4" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:2" cx="282.0" cy="128.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:4" cx="324.0" cy="165.3" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:6" cx="366.0" cy="177.4" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:8" cx="408.0" cy="182.4" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:10" cx="450.0" cy="184.8" r="3.6"/>
+            </g>
+            <g class="series off" data-series="ch">
+              <path class="curve ch nx-draw-in" pathLength="1" d="M30.0,190.1 L31.7,185.5 L33.5,182.4 L35.3,180.4 L37.0,179.3 L38.7,178.9 L40.5,179.1 L42.2,179.7 L44.0,180.6 L45.7,181.7 L47.5,182.9 L49.2,184.1 L51.0,185.2 L52.8,186.3 L54.5,187.2 L56.2,187.9 L58.0,188.5 L59.7,188.9 L61.5,189.2 L63.2,189.2 L65.0,189.1 L66.8,188.7 L68.5,188.3 L70.2,187.6 L72.0,186.9 L73.8,186.0 L75.5,185.1 L77.2,184.1 L79.0,183.0 L80.8,181.9 L82.5,180.8 L84.2,179.7 L86.0,178.6 L87.8,177.5 L89.5,176.5 L91.3,175.5 L93.0,174.7 L94.8,173.9 L96.5,173.1 L98.2,172.5 L100.0,172.0 L101.8,171.6 L103.5,171.3 L105.3,171.1 L107.0,171.0 L108.8,170.9 L110.5,171.0 L112.2,171.2 L114.0,171.5 L115.8,171.8 L117.5,172.2 L119.3,172.6 L121.0,173.1 L122.8,173.7 L124.5,174.3 L126.2,174.8 L128.0,175.4 L129.8,176.0 L131.5,176.5 L133.2,177.1 L135.0,177.5 L136.8,177.9 L138.5,178.3 L140.2,178.6 L142.0,178.8 L143.8,178.9 L145.5,178.8 L147.2,178.7 L149.0,178.5 L150.8,178.1 L152.5,177.6 L154.2,176.9 L156.0,176.1 L157.8,175.1 L159.5,174.0 L161.2,172.8 L163.0,171.4 L164.8,169.8 L166.5,168.1 L168.2,166.3 L170.0,164.3 L171.8,162.1 L173.5,159.8 L175.2,157.4 L177.0,154.9 L178.8,152.2 L180.5,149.5 L182.2,146.6 L184.0,143.6 L185.8,140.6 L187.5,137.5 L189.2,134.3 L191.0,131.1 L192.8,127.8 L194.5,124.5 L196.2,121.2 L198.0,117.9 L199.8,114.6 L201.5,111.4 L203.2,108.1 L205.0,105.0 L206.8,101.9 L208.5,98.8 L210.2,95.9 L212.0,93.0 L213.8,90.3 L215.5,87.6 L217.2,85.1 L219.0,82.8 L220.8,80.6 L222.5,78.6 L224.2,76.7 L226.0,75.0 L227.8,73.5 L229.5,72.2 L231.2,71.0 L233.0,70.1 L234.8,69.4 L236.5,68.8 L238.2,68.5 L240.0,68.4 L241.8,68.5 L243.5,68.8 L245.2,69.4 L247.0,70.1 L248.8,71.0 L250.5,72.2 L252.2,73.5 L254.0,75.0 L255.8,76.7 L257.5,78.6 L259.2,80.6 L261.0,82.8 L262.8,85.1 L264.5,87.6 L266.2,90.3 L268.0,93.0 L269.8,95.9 L271.5,98.8 L273.2,101.9 L275.0,105.0 L276.8,108.1 L278.5,111.4 L280.2,114.6 L282.0,117.9 L283.8,121.2 L285.5,124.5 L287.2,127.8 L289.0,131.1 L290.8,134.3 L292.5,137.5 L294.2,140.6 L296.0,143.6 L297.8,146.6 L299.5,149.5 L301.2,152.2 L303.0,154.9 L304.8,157.4 L306.5,159.8 L308.2,162.1 L310.0,164.3 L311.8,166.3 L313.5,168.1 L315.2,169.8 L317.0,171.4 L318.8,172.8 L320.5,174.0 L322.2,175.1 L324.0,176.1 L325.8,176.9 L327.5,177.6 L329.2,178.1 L331.0,178.5 L332.8,178.7 L334.5,178.8 L336.2,178.9 L338.0,178.8 L339.8,178.6 L341.5,178.3 L343.2,177.9 L345.0,177.5 L346.8,177.1 L348.5,176.5 L350.2,176.0 L352.0,175.4 L353.8,174.8 L355.5,174.3 L357.2,173.7 L359.0,173.1 L360.8,172.6 L362.5,172.2 L364.2,171.8 L366.0,171.5 L367.8,171.2 L369.5,171.0 L371.2,170.9 L373.0,171.0 L374.8,171.1 L376.5,171.3 L378.2,171.6 L380.0,172.0 L381.8,172.5 L383.5,173.1 L385.2,173.9 L387.0,174.7 L388.8,175.5 L390.5,176.5 L392.2,177.5 L394.0,178.6 L395.8,179.7 L397.5,180.8 L399.2,181.9 L401.0,183.0 L402.8,184.1 L404.5,185.1 L406.2,186.0 L408.0,186.9 L409.8,187.6 L411.5,188.3 L413.2,188.7 L415.0,189.1 L416.8,189.2 L418.5,189.2 L420.2,188.9 L422.0,188.5 L423.8,187.9 L425.5,187.2 L427.2,186.3 L429.0,185.2 L430.8,184.1 L432.5,182.9 L434.2,181.7 L436.0,180.6 L437.8,179.7 L439.5,179.1 L441.2,178.9 L443.0,179.3 L444.8,180.4 L446.5,182.4 L448.2,185.5 L450.0,190.1"/>
+              <circle class="node nx-pop-in" style="--nx-i:9" cx="32.1" cy="184.7" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:7" cx="49.0" cy="183.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:5" cx="81.3" cy="181.6" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:3" cx="126.5" cy="174.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:1" cx="180.8" cy="148.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:0" cx="240.0" cy="68.4" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:2" cx="299.2" cy="148.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:4" cx="353.5" cy="174.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:6" cx="398.7" cy="181.6" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:8" cx="431.0" cy="183.9" r="3.6"/>
+              <circle class="node nx-pop-in" style="--nx-i:10" cx="447.9" cy="184.7" r="3.6"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="figure-foot">
+          <span>f(x) = 1 / (1 + 25x²) in gray, interpolating polynomial in color</span>
+          <span>max error <strong id="err">1.92</strong></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="part1" class="course" aria-labelledby="course-title">
+    <div class="wrap">
+      <div class="course-head">
+        <h2 id="course-title">The course in eight notebooks</h2>
+        <p>Each chapter is one notebook. Take them in order, or jump to the question you have.</p>
+      </div>
+{{chapters:1}}
+      <div class="steps" id="how">
+        <h3>Every chapter, the same seven steps</h3>
+        <ol>
+          <li><strong>Problem</strong> What we compute, and why it is not trivial.</li>
+          <li><strong>Mechanism</strong> The idea, in a few formulas.</li>
+          <li><strong>Implementation</strong> Real source from the tested package.</li>
+          <li><strong>Experiments</strong> Interactive plots that test the claims.</li>
+          <li><strong>Takeaways</strong> Three things worth remembering.</li>
+          <li><strong>Connections</strong> Where the idea returns, up to machine learning.</li>
+          <li><strong>Practice</strong> Generated exercises, checked as you type, with hints and worked solutions.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="after" aria-label="Where next and run locally">
+    <div class="wrap after-grid">
+      <div id="next-parts" class="next">
+        <h2>Where next?</h2>
+        <p>These eight chapters are the common ground. Further parts and more you will find in my next project, Numerics-Further: simulating PDEs, trees, particles and parallel machines, uncertainty and learning, inverse problems and data-driven models. It builds on the chapters here.</p>
+{{parts}}
+      </div>
+
+      <div id="local" class="local">
+        <h2>Prefer your own machine?</h2>
+        <p>A normal Python package with plain-text marimo notebooks. Clone it and open any chapter in edit mode to change the code itself.</p>
+        <div class="code" id="code"><button class="copy" type="button" data-copy>Copy</button><span class="c"># install, list the chapters, run the tests</span>
+<span class="p">$ </span>uv sync
+<span class="p">$ </span>uv run numprog list
+<span class="p">$ </span>uv run pytest
+<span class="c"># open a chapter by its number (editable)</span>
+<span class="p">$ </span>uv run numprog open 3</div>
+        <table class="ipynb">
+          <caption>Every chapter as Jupyter <code>.ipynb</code></caption>
+          <tbody>
+{{ipynb}}
+          </tbody>
+        </table>
+        <p class="ipynb-note">They are for reading and running the code and need the package and marimo: <code>pip install marimo <a href="ipynb/{{wheel}}" download>{{wheel}}</a></code>. Formulas in computed text and all sliders and buttons only render in marimo (<code>marimo edit</code>) or on this site.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{footer}}
+
+{{search}}
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+{
+  "cards": {
+    "01_floating_point": {
+      "image": "ch1_vplot.png",
+      "alt": "Error of a forward difference over the step size: a V shape with the minimum near the square root of machine epsilon",
+      "label": "Chapter 01",
+      "heading": "Floating point, condition, stability",
+      "blurb": "Why 0.1 + 0.2 ≠ 0.3, how rounding errors grow, and why the best step for a forward difference is about √eps, not as small as possible.",
+      "question": "Why is 0.1 + 0.2 not 0.3?",
+      "tags": [
+        "IEEE 754",
+        "machine epsilon",
+        "Kahan summation",
+        "stable quadratic formula"
+      ],
+      "verified": true,
+      "keywords": [
+        "IEEE 754",
+        "machine epsilon",
+        "rounding",
+        "cancellation",
+        "Kahan summation",
+        "Horner",
+        "condition number",
+        "stability",
+        "subnormal",
+        "bfloat16"
+      ]
+    },
+    "02_interpolation": {
+      "image": "ch2_compression.png",
+      "alt": "A test image compressed with the FFT, keeping 1, 5 and 20 percent of the coefficients",
+      "label": "Chapter 02",
+      "heading": "Interpolation, least squares, FFT",
+      "blurb": "One polynomial, many bases. The Runge effect, Chebyshev nodes and splines, least squares via QR, and an FFT that compresses images.",
+      "question": "Why can more nodes make a polynomial fit worse?",
+      "tags": [
+        "Newton &amp; Neville",
+        "Chebyshev nodes",
+        "cubic splines",
+        "QR",
+        "ridge regression",
+        "FFT &amp; DCT"
+      ],
+      "verified": true,
+      "keywords": [
+        "Lagrange",
+        "Newton form",
+        "divided differences",
+        "Neville",
+        "Aitken",
+        "Horner",
+        "Vandermonde",
+        "Chebyshev nodes",
+        "Runge",
+        "cubic spline",
+        "Hermite",
+        "FFT",
+        "DFT",
+        "trigonometric interpolation",
+        "least squares",
+        "QR",
+        "Householder",
+        "Gram–Schmidt"
+      ]
+    },
+    "03_quadrature": {
+      "image": "ch3_error_vs_cost.png",
+      "alt": "Quadrature error over the number of function evaluations: trapezoid and Simpson fall along straight lines, Romberg and Gauss drop steeply to machine precision",
+      "label": "Chapter 03",
+      "heading": "Quadrature",
+      "blurb": "Integrals as weighted sums. Why order is a slope that needs smoothness, how Romberg extrapolates, and how Gauss nodes fall out of an eigenvalue problem.",
+      "question": "Why does the error fall along a straight line, and why only for smooth functions?",
+      "tags": [
+        "trapezoid &amp; Simpson",
+        "Romberg",
+        "Gauss–Legendre",
+        "Golub–Welsch",
+        "Monte Carlo"
+      ],
+      "verified": true,
+      "keywords": [
+        "trapezoid rule",
+        "Simpson",
+        "midpoint rule",
+        "Romberg",
+        "Gauss quadrature",
+        "Legendre",
+        "adaptive",
+        "Monte Carlo",
+        "quasi-Monte Carlo",
+        "Newton–Cotes",
+        "degree of exactness"
+      ]
+    },
+    "04_direct_solvers": {
+      "image": "ch4_hilbert.png",
+      "alt": "Hilbert systems of growing size: the relative residual stays at machine precision while the relative error grows with the condition number",
+      "label": "Chapter 04",
+      "heading": "Direct solvers",
+      "blurb": "Gaussian elimination as an LU factorisation. Why one tiny pivot ruins a harmless system, and why a small residual does not mean a small error.",
+      "question": "How can one tiny pivot ruin a harmless system?",
+      "tags": [
+        "LU",
+        "partial pivoting",
+        "growth factor",
+        "condition"
+      ],
+      "verified": true,
+      "keywords": [
+        "Gaussian elimination",
+        "LU factorisation",
+        "pivoting",
+        "Cholesky",
+        "LDLT",
+        "tridiagonal",
+        "Thomas solver",
+        "condition number",
+        "norms",
+        "backward error",
+        "forward substitution",
+        "back substitution",
+        "Hilbert matrix"
+      ]
+    },
+    "05_odes": {
+      "image": "ch5_stability.png",
+      "alt": "Stability regions of explicit Euler, Heun and RK4 in the complex plane, and the error of explicit and implicit Euler on a stiff problem: explicit Euler explodes beyond its stability limit",
+      "label": "Chapter 05",
+      "heading": "Ordinary differential equations",
+      "blurb": "Step by step along the slopes. Runge–Kutta methods built from their Butcher tableau, a second-order method whose error still grows without bound, and why stiff problems need implicit steps.",
+      "question": "Why do stiff problems need implicit steps?",
+      "tags": [
+        "Runge–Kutta",
+        "Butcher tableau",
+        "Adams–Bashforth",
+        "stiffness",
+        "stability regions"
+      ],
+      "verified": true,
+      "keywords": [
+        "Euler",
+        "explicit Euler",
+        "implicit Euler",
+        "Heun",
+        "Runge–Kutta",
+        "RK4",
+        "Butcher tableau",
+        "Adams–Bashforth",
+        "stiff",
+        "stability region",
+        "adaptive step size",
+        "trapezoid rule"
+      ]
+    },
+    "06_iterative_methods": {
+      "image": "ch6_newton_fractal.png",
+      "alt": "From the bonus notebook, a Newton fractal: the complex plane coloured by which of the three cube roots of one Newton's method reaches, with intricate boundaries between the basins",
+      "label": "Chapter 06",
+      "heading": "Iterative methods",
+      "blurb": "Solving large sparse systems without ever storing the matrix. Jacobi, SOR and conjugate gradients on a matrix-free Poisson problem, preconditioning and Newton's method; momentum and the Newton fractal follow in the bonus notebook.",
+      "question": "How do you solve a large sparse system without storing the matrix?",
+      "tags": [
+        "CG",
+        "preconditioning",
+        "SOR",
+        "matrix-free",
+        "gradient descent"
+      ],
+      "verified": true,
+      "keywords": [
+        "Jacobi",
+        "Gauss–Seidel",
+        "SOR",
+        "conjugate gradients",
+        "CG",
+        "preconditioning",
+        "steepest descent",
+        "gradient descent",
+        "Newton's method",
+        "bisection",
+        "secant",
+        "fixed point",
+        "multigrid",
+        "GMRES",
+        "Poisson",
+        "momentum",
+        "Newton fractal"
+      ]
+    },
+    "07_eigenvalues": {
+      "image": "ch7_pagerank.png",
+      "alt": "A 40-page web graph with node size proportional to PageRank, and the change per power-iteration step for damping factors 0.5 to 0.99: the closer to 1, the slower",
+      "label": "Chapter 07",
+      "heading": "Symmetric eigenvalue problem",
+      "blurb": "Never via the characteristic polynomial. Power iteration and its shifts, the QR algorithm that now computes the Gauss nodes of chapter 3, Gershgorin discs, and PageRank.",
+      "question": "How do you find eigenvalues without the characteristic polynomial?",
+      "tags": [
+        "power iteration",
+        "QR algorithm",
+        "PageRank",
+        "Gershgorin",
+        "PCA"
+      ],
+      "verified": true,
+      "keywords": [
+        "power iteration",
+        "inverse iteration",
+        "Rayleigh quotient",
+        "QR algorithm",
+        "Hessenberg",
+        "Householder",
+        "Givens rotation",
+        "Gershgorin",
+        "SVD",
+        "singular values",
+        "PageRank",
+        "Lanczos",
+        "Arnoldi",
+        "Jacobi rotations",
+        "deflation"
+      ]
+    },
+    "08_hardware": {
+      "image": "ch8_gflops.png",
+      "alt": "GFLOP/s of matrix multiplication over the matrix size for the ijk and ikj loop orders, cache blocking and BLAS: ijk collapses at large sizes while BLAS stays near 60",
+      "label": "Chapter 08",
+      "heading": "Hardware-aware numerics",
+      "blurb": "Same flops, up to 35× apart (ikj against jki at n = 512). Loop orders, cache blocking and a cache-oblivious recursive matrix product, benchmarked with Numba on one pinned core, plus the Hilbert curve as a memory layout.",
+      "question": "Why do the same flops run up to 35× apart?",
+      "tags": [
+        "cache blocking",
+        "loop order",
+        "Hilbert curve",
+        "Numba",
+        "cache simulator"
+      ],
+      "verified": true,
+      "keywords": [
+        "cache",
+        "memory hierarchy",
+        "roofline",
+        "loop order",
+        "blocking",
+        "matrix multiplication",
+        "BLAS",
+        "space-filling curve",
+        "Hilbert curve",
+        "Morton order",
+        "Z-order",
+        "Peano curve",
+        "bandwidth",
+        "speedup",
+        "Amdahl"
+      ]
+    }
+  }
+}
