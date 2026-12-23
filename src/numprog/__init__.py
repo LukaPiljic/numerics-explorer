@@ -7,9 +7,9 @@ modules that chapter introduces; later chapters import them from there.
     part1         Part 1 · Foundations (chapters 1-8)
         ch01_floating_point ... ch08_hardware
 
-The parts that build on Part 1 (PDEs, parallel machines, uncertainty and
-learning, inverse problems) continue in the follow-up project,
-Numerics-Further (numprog.chapters.FURTHER_URL).
+The parts that build on Part 1 continue in the follow-up project, Numerics
+Simulator (PDEs, parallel machines; numprog.chapters.FURTHER_URL), and in a
+later one (uncertainty and learning, inverse problems).
 
 Import a module from its chapter, for example::
 

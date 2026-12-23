@@ -321,7 +321,7 @@ def _builds_links(part: int, cards: dict) -> str:
 
 FURTHER_LINK = (
     '        <a class="btn further" href="{url}" id="go-further">'
-    'Open Numerics-Further <span aria-hidden="true">→</span></a>'
+    'Open Numerics Simulator <span aria-hidden="true">→</span></a>'
 )
 
 

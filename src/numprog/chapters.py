@@ -37,8 +37,8 @@ from pathlib import Path
 
 SITE_URL = "https://lukapiljic.github.io/numerics-explorer/"
 
-# the follow-up project with the parts that build on Part 1
-FURTHER_URL = "https://github.com/LukaPiljic/Numerics-Further"
+# the follow-up project with Parts 2 and 3 (Parts 4 and 5 are in the works)
+FURTHER_URL = "https://lukapiljic.github.io/numerics-simulator/"
 # the chapters that moved there (their slugs, the old card anchors of the
 # website, which now lead to the link to FURTHER_URL)
 MOVED_SLUGS: tuple[str, ...] = (

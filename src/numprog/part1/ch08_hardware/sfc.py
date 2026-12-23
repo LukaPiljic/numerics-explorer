@@ -15,7 +15,7 @@ Such an order turns the grid into a line: the order in which the cells are
 stored in memory, or cut into pieces for parallel processes. A good curve
 keeps cells that are neighbours in the plane close on the line. Chapter 8
 uses these orders for cache locality (stencil sweeps, the cache simulator,
-the Peano matrix product); the follow-up project, Numerics-Further,
+the Peano matrix product); the follow-up project, Numerics Simulator,
 partitions grids along them and sorts particles by Morton code for
 Barnes-Hut.
 

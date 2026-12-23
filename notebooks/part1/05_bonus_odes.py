@@ -151,7 +151,7 @@ def _(mo, np, ode, plt, viz):
     computed by `ode.stability_function_full` straight from the tableau.
     Solving with these methods (Newton on the stage equations) is part of
     the follow-up project,
-    [Numerics-Further](https://github.com/LukaPiljic/Numerics-Further);
+    [Numerics Simulator](https://lukapiljic.github.io/numerics-simulator/);
     here we only look at $R$.
     """),
             _fig,

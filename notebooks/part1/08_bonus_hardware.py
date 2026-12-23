@@ -540,7 +540,7 @@ def _(ecm, mo, plt, viz):
     but a load from the other socket's memory crosses the link, which is
     slower and shared. Threads assume shared memory; MPI works on all
     three. Both are the subject of the follow-up project,
-    [Numerics-Further](https://github.com/LukaPiljic/Numerics-Further).
+    [Numerics Simulator](https://lukapiljic.github.io/numerics-simulator/).
     """),
         ]
     )

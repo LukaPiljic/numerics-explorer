@@ -15,9 +15,9 @@ Programmieren) in eight chapters:
   ODEs, eigenvalues and hardware-aware numerics.
 
 > **Further parts and more you will find in my next project:
-> [Numerics-Further](https://github.com/LukaPiljic/Numerics-Further).** It builds on these chapters with simulating
-> PDEs, trees, particles and parallel machines, uncertainty and learning,
-> inverse problems and data-driven models.
+> [Numerics Simulator](https://lukapiljic.github.io/numerics-simulator/).** It builds on
+> these chapters with simulating PDEs, trees, particles and parallel machines
+> ([source](https://github.com/LukaPiljic/numerics-simulator)).
 
 Every chapter is one [marimo](https://marimo.io) notebook on top of the tested
 package `numprog`, with sliders, live experiments and generated practice
@@ -130,15 +130,16 @@ less speed at large n than the plain loops, and single-threaded BLAS is still ab
 ## Where next: further parts and more
 
 Further parts and more you will find in my next project:
-**[Numerics-Further](https://github.com/LukaPiljic/Numerics-Further)**. It continues from these eight chapters in
-four parts, each building on Part 1:
+**[Numerics Simulator](https://lukapiljic.github.io/numerics-simulator/)**. It
+continues from these eight chapters with Parts 2 and 3; a later project with
+Parts 4 and 5 is in the works:
 
-| Part | Theme |
-|------|-------|
-| 2 | Simulating PDEs (with a heat-equation capstone) |
-| 3 | Trees, particles and parallel machines |
-| 4 | Uncertainty and learning (with a second capstone) |
-| 5 | Inverse problems and data-driven models |
+| Part | Theme | Where |
+|------|-------|-------|
+| 2 | Simulating PDEs (with a heat-equation capstone) | [open](https://lukapiljic.github.io/numerics-simulator/part2.html) |
+| 3 | Trees, particles and parallel machines | [open](https://lukapiljic.github.io/numerics-simulator/part3.html) |
+| 4 | Uncertainty and learning (with a second capstone) | in the works |
+| 5 | Inverse problems and data-driven models | in the works |
 
 Chapter numbers stay fixed across both projects. On the website the end of
 every chapter links to the chapters it builds on and leads to, read from the
@@ -231,8 +232,8 @@ A new notebook is registered in `src/numprog/chapters.py`, and
 notebook folders agree with it.
 
 `numprog coverage` maps the topic codes of the curriculum outline to the
-chapters: nothing is open in Part 1, and the topics of the later parts are covered in
-[Numerics-Further](https://github.com/LukaPiljic/Numerics-Further).
+chapters: nothing is open in Part 1. The other topics belong to the later parts:
+Parts 2 and 3 are in [Numerics Simulator](https://lukapiljic.github.io/numerics-simulator/).
 
 ## Design decisions
 

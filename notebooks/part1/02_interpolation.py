@@ -1974,7 +1974,8 @@ def _(ft, mo, np, plt, viz):
     than the recursion at $n = 1024$, because Python now runs
     $\\log_2 n = 10$ array operations instead of about $2n$ function
     calls. The 2D turbulence solver of
-    the follow-up project, Numerics-Further, runs on it.
+    the follow-up project,
+    [Numerics Simulator](https://lukapiljic.github.io/numerics-simulator/), runs on it.
     """),
         ]
     )

@@ -223,7 +223,7 @@ def test_every_import_names_the_part_of_its_chapter() -> None:
 
 
 def test_nothing_imports_the_parts_of_the_follow_up_project() -> None:
-    # the later parts (numprog.part2 ... part5) live in Numerics-Further;
+    # the later parts (numprog.part2 ... part5) live in other projects;
     # this project stands on its own
     files = [*ROOT.glob("src/numprog/**/*.py"), *ROOT.glob("notebooks/part*/*.py")]
     files += [*ROOT.glob("tests/**/*.py"), *ROOT.glob("scripts/*.py")]

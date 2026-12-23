@@ -22,7 +22,7 @@ Contents:
     test matrices       hilbert
     helpers             check_square_system, default_pivot_tol, unpack_lu
                         (shared with the blocked LU of chapter 18 in
-                        the follow-up project Numerics-Further)
+                        the follow-up project Numerics Simulator)
 
 Conventions:
     - Every function copies its input to float64 before working in place; the

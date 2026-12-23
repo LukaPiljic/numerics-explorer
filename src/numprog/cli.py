@@ -228,7 +228,7 @@ def cmd_coverage(args: argparse.Namespace) -> int:
         elif code in chs.OPEN:
             where = f"- (open: {chs.OPEN[code]})"
         elif code in chs.IN_FURTHER:
-            where = "- (in the follow-up project)"
+            where = "- (in a follow-up project)"
         else:
             where = "- (not planned)"
         print(f"  {code:<4} {where}")
@@ -237,7 +237,7 @@ def cmd_coverage(args: argparse.Namespace) -> int:
     print(f"\nOpen ({len(chs.OPEN)}): codes nobody covers yet")
     for code, task in chs.OPEN.items():
         print(f"  {code:<4} {task}")
-    print(f"\nIn the follow-up project ({len(chs.IN_FURTHER)}): {chs.FURTHER_URL}")
+    print(f"\nIn the follow-up projects ({len(chs.IN_FURTHER)}): {chs.FURTHER_URL}")
     print("  " + " ".join(chs.IN_FURTHER))
     print(f"\nNot planned ({len(chs.NOT_PLANNED)}):")
     for code, reason in chs.NOT_PLANNED.items():

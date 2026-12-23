@@ -1814,8 +1814,7 @@ def _(halton_errors, halton_slopes, mc_budget, mc_dim, mc_ns, mo, np, plt, qd, v
     $N$ in high $d$ the $(\log N)^d$ factor makes it no better than Monte
     Carlo, and the deterministic points come with no error estimate.
     Randomised QMC, Sobol points and sparse grids take it from here, in
-    the follow-up project,
-    [Numerics-Further](https://github.com/LukaPiljic/Numerics-Further).
+    a later project.
     """),
         readout=(
             "slopes TP / MC / QMC",
